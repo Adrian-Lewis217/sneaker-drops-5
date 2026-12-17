@@ -1,26 +1,24 @@
 package com.pluralsight.sneakerdrops.services;
 
 import com.pluralsight.sneakerdrops.models.Brand;
-import com.pluralsight.sneakerdrops.models.Headquarters;
+import com.pluralsight.sneakerdrops.repository.BrandRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
-// Holds the work on brands. Spring creates one BrandService and hands it to the BrandController.
+// Holds the work on brands. The brands now come from MySQL,
+// through the repository Spring hands over, the same way the sneakers do.
 @Service
 public class BrandService {
 
-    private final List<Brand> brands = new ArrayList<>();
+    private final BrandRepository brandRepository;
 
-    public BrandService() {
-        brands.add(new Brand(1, "Nike", new Headquarters("Beaverton", "United States")));
-        brands.add(new Brand(2, "Lacoste", new Headquarters("Paris", "France")));
-        brands.add(new Brand(3, "New Balance", new Headquarters("Boston", "United States")));
-        brands.add(new Brand(4, "Fila", new Headquarters("Seoul", "South Korea")));
+    public BrandService(BrandRepository brandRepository) {
+        this.brandRepository = brandRepository;
     }
 
+    // Every row of the brands table.
     public List<Brand> getAll() {
-        return brands;
+        return brandRepository.findAll();
     }
 }

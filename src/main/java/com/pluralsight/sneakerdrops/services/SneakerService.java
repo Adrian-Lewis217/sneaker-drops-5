@@ -4,8 +4,6 @@ import com.pluralsight.sneakerdrops.models.Sneaker;
 import com.pluralsight.sneakerdrops.repository.SneakerRepository;
 import org.springframework.stereotype.Service;
 
-import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.List;
 
 // Holds the work on sneakers, so the controller only deals with requests and answers.

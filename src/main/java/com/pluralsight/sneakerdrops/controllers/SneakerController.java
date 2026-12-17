@@ -12,36 +12,35 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 // Receives every request that starts with /sneakers and decides the answer.
-// The list itself now lives in the SneakerService: the controller asks the service and answers.
+// The service does the work; the controller chooses the status.
 @RestController
 @RequestMapping("/sneakers")
 public class SneakerController {
 
     private final SneakerService sneakerService;
 
-    // Spring calls this constructor and hands over the SneakerService it created (constructor injection).
     public SneakerController(SneakerService sneakerService) {
         this.sneakerService = sneakerService;
     }
 
-    // GET /sneakers: every sneaker.
+    // GET /sneakers: every sneaker, read from MySQL.
     @GetMapping
     public List<Sneaker> getAll() {
         return sneakerService.getAll();
     }
 
+    // GET /sneakers/{id}: one sneaker.
     @GetMapping("/{id}")
-    public Sneaker getById(@PathVariable int id){
-        Sneaker sneaker = sneakerService.getById(id);
-
-        if (id == 0){
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Request must be greater than zero");
+    public Sneaker getById(@PathVariable int id) {
+        // An id of zero or less can never exist: the client sent a wrong request, so 400 and not 404.
+        if (id <= 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The id must be 1 or more, not " + id);
         }
 
+        Sneaker sneaker = sneakerService.getById(id);
         if (sneaker == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No sneaker with id " + id);
         }
-
         return sneaker;
     }
 }
